@@ -11,8 +11,8 @@ The project has two goals, and both shape how you work here:
 2. **A usable library.** Other developers should be able to install it and build desktop apps.
    Public APIs, accessibility and docs matter as much as looks.
 
-The package is called **`svindows`** (Svelte + Windows). It isn't published to npm yet. The local folder
-is still named `fluent-svelte`, which is only a directory name.
+The package is called **`svindows`** (Svelte + Windows). It isn't published to npm yet. Source:
+https://github.com/bynickrich/svindows
 
 ## Project configuration
 
