@@ -59,14 +59,17 @@ without fallbacks. Anything newer needs feature detection and graceful degradati
 Match **Windows 11 / WinUI 3**, not Fluent 2 for the web (`@fluentui/react` and Fluent UI Web
 Components look different). When the sources disagree, use this order:
 
-1. **Windows design downloads**: https://learn.microsoft.com/en-us/windows/apps/design/downloads/
-   - **Windows UI Kit for Figma** (https://aka.ms/WinUI/3.0-figma-toolkit): layouts, states, spacing.
-2. **WinUI control guidance**: https://learn.microsoft.com/en-us/windows/apps/design/controls/
+1. **WinUI source**, the `microsoft/microsoft-ui-xaml` repo on GitHub. It's what actually ships, so
+   it's the most up-to-date source. The control's `*_themeresources.xaml` (under
+   `controls/dev/CommonStyles/` or the control's own folder) holds the exact state brushes (rest,
+   pointer-over, pressed, disabled, and the HighContrast dictionary), padding, min sizes, corner radius
+   and animation timing. When it disagrees with Figma (a border colour, a min width), follow the XAML.
+2. **Windows design downloads**: https://learn.microsoft.com/en-us/windows/apps/design/downloads/
+   - **Windows UI Kit for Figma** (https://aka.ms/WinUI/3.0-figma-toolkit): layouts the XAML doesn't
+     spell out, such as icon placement, spacing between parts and density variants.
+3. **WinUI control guidance**: https://learn.microsoft.com/en-us/windows/apps/design/controls/
    (behavior, keyboard interaction, when to use each control).
-3. **WinUI 3 Gallery** (Microsoft Store app): how controls look and animate when running.
-4. **WinUI source**, the `microsoft/microsoft-ui-xaml` repo on GitHub. Its theme resource XAML
-   files hold exact color, size, corner radius and animation timing values. Use it to get tokens right
-   instead of guessing from screenshots.
+4. **WinUI 3 Gallery** (Microsoft Store app): how controls look and animate when running.
 
 When you build a control, note in its story which reference you used for it.
 
