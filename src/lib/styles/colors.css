@@ -1,0 +1,282 @@
+/*
+ * svindows colour tokens
+ *
+ * Generated once from WinUI's Common_themeresources_any.xaml:
+ * https://github.com/microsoft/microsoft-ui-xaml/blob/8463f45162149de0ec3ad7df752596893fe3e13e/controls/dev/CommonStyles/Common_themeresources_any.xaml
+ * Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+ *
+ * Naming: the WinUI resource name without "Color"/"Brush", in kebab-case, prefixed with --svw-.
+ *   TextFillColorPrimary(Brush)  ->  --svw-text-fill-primary
+ *
+ * Themes: tokens use light-dark(), so they follow the computed color-scheme of the element that
+ * uses them. Pages follow the OS by default; set data-theme="light" or "dark" on any element to
+ * force a theme for that subtree (like WinUI's RequestedTheme). An element that forces a theme
+ * needs its own background, and must re-set inherited colours such as `color`.
+ *
+ * Accent: WinUI gets these from Windows at run time. The defaults are the Windows 11 blue; apps
+ * should set all seven from the user's accent (Electron: systemPreferences.getAccentColor()).
+ * Set them on :root. Tokens built from them (accent fills, accent text) work out their var()
+ * values once, on :root, so overriding the accent lower in the page doesn't reach those tokens.
+ *
+ * High contrast follows WinUI's mapping, except accent fills and selection use Highlight /
+ * HighlightText at token level (WinUI applies that per control, such as AccentButton and CheckBox),
+ * and inverse text is Canvas so it stays readable on the CanvasText inverse surfaces.
+ *
+ * The gradient "elevation" borders (ControlElevationBorderBrush and others) are in elevation.css.
+ */
+
+:root {
+	color-scheme: light dark;
+
+	/* Accent (Windows 11 default blue) */
+	--svw-accent-light-3: #99ebff;
+	--svw-accent-light-2: #60cdff;
+	--svw-accent-light-1: #0093f9;
+	--svw-accent: #0078d4;
+	--svw-accent-dark-1: #005fb8;
+	--svw-accent-dark-2: #003e92;
+	--svw-accent-dark-3: #001a68;
+
+	/* Text */
+	--svw-text-fill-primary: light-dark(#000000e4, #ffffff);
+	--svw-text-fill-secondary: light-dark(#0000009e, #ffffffc5);
+	--svw-text-fill-tertiary: light-dark(#00000072, #ffffff87);
+	--svw-text-fill-disabled: light-dark(#0000005c, #ffffff5d);
+	--svw-text-fill-inverse: light-dark(#ffffff, #000000e4);
+
+	/* AccentText */
+	--svw-accent-text-fill-disabled: light-dark(#0000005c, #ffffff5d);
+	--svw-accent-text-fill-primary: light-dark(var(--svw-accent-dark-2), var(--svw-accent-light-3));
+	--svw-accent-text-fill-secondary: light-dark(var(--svw-accent-dark-3), var(--svw-accent-light-3));
+	--svw-accent-text-fill-tertiary: light-dark(var(--svw-accent-dark-1), var(--svw-accent-light-2));
+
+	/* TextOnAccent */
+	--svw-text-on-accent-fill-selected-text: #ffffff;
+	--svw-text-on-accent-fill-primary: light-dark(#ffffff, #000000);
+	--svw-text-on-accent-fill-secondary: light-dark(#ffffffb3, #00000080);
+	--svw-text-on-accent-fill-disabled: light-dark(#ffffff, #ffffff87);
+
+	/* ControlFill */
+	--svw-control-fill-default: light-dark(#ffffffb3, #ffffff0f);
+	--svw-control-fill-secondary: light-dark(#f9f9f980, #ffffff15);
+	--svw-control-fill-tertiary: light-dark(#f9f9f94d, #ffffff08);
+	--svw-control-fill-quarternary: light-dark(#f3f3f3c2, #ffffff0f);
+	--svw-control-fill-disabled: light-dark(#f9f9f94d, #ffffff0b);
+	--svw-control-fill-transparent: #ffffff00;
+	--svw-control-fill-input-active: light-dark(#ffffff, #1e1e1eb3);
+
+	/* ControlStrongFill */
+	--svw-control-strong-fill-default: light-dark(#00000072, #ffffff8b);
+	--svw-control-strong-fill-disabled: light-dark(#00000051, #ffffff3f);
+
+	/* ControlSolidFill */
+	--svw-control-solid-fill-default: light-dark(#ffffff, #454545);
+
+	/* SubtleFill */
+	--svw-subtle-fill-transparent: #ffffff00;
+	--svw-subtle-fill-secondary: light-dark(#00000009, #ffffff0f);
+	--svw-subtle-fill-tertiary: light-dark(#00000006, #ffffff0a);
+	--svw-subtle-fill-disabled: #ffffff00;
+
+	/* ControlAltFill */
+	--svw-control-alt-fill-transparent: #ffffff00;
+	--svw-control-alt-fill-secondary: light-dark(#00000006, #00000019);
+	--svw-control-alt-fill-tertiary: light-dark(#0000000f, #ffffff0b);
+	--svw-control-alt-fill-quarternary: light-dark(#00000018, #ffffff12);
+	--svw-control-alt-fill-disabled: #ffffff00;
+
+	/* ControlOnImageFill */
+	--svw-control-on-image-fill-default: light-dark(#ffffffc9, #1c1c1cb3);
+	--svw-control-on-image-fill-secondary: light-dark(#f3f3f3, #1a1a1a);
+	--svw-control-on-image-fill-tertiary: light-dark(#ebebeb, #131313);
+	--svw-control-on-image-fill-disabled: light-dark(#ffffff00, #1e1e1e);
+
+	/* AccentFill */
+	--svw-accent-fill-disabled: light-dark(#00000037, #ffffff28);
+	--svw-accent-fill-selected-text-background: var(--svw-accent);
+	--svw-accent-fill-default: light-dark(var(--svw-accent-dark-1), var(--svw-accent-light-2));
+	--svw-accent-fill-secondary: light-dark(color-mix(in srgb, var(--svw-accent-dark-1) 90%, transparent), color-mix(in srgb, var(--svw-accent-light-2) 90%, transparent));
+	--svw-accent-fill-tertiary: light-dark(color-mix(in srgb, var(--svw-accent-dark-1) 80%, transparent), color-mix(in srgb, var(--svw-accent-light-2) 80%, transparent));
+
+	/* ControlStroke */
+	--svw-control-stroke-default: light-dark(#0000000f, #ffffff12);
+	--svw-control-stroke-secondary: light-dark(#00000029, #ffffff18);
+	--svw-control-stroke-on-accent-default: #ffffff14;
+	--svw-control-stroke-on-accent-secondary: light-dark(#00000066, #00000023);
+	--svw-control-stroke-on-accent-tertiary: #00000037;
+	--svw-control-stroke-on-accent-disabled: light-dark(#0000000f, #00000033);
+	--svw-control-stroke-for-strong-fill-when-on-image: light-dark(#ffffff59, #0000006b);
+
+	/* ControlStrongStroke */
+	--svw-control-strong-stroke-default: light-dark(#00000072, #ffffff8b);
+	--svw-control-strong-stroke-disabled: light-dark(#00000037, #ffffff28);
+
+	/* CardStroke */
+	--svw-card-stroke-default: light-dark(#0000000f, #00000019);
+	--svw-card-stroke-default-solid: light-dark(#ebebeb, #1c1c1c);
+
+	/* SurfaceStroke */
+	--svw-surface-stroke-default: #75757566;
+	--svw-surface-stroke-flyout: light-dark(#0000000f, #00000033);
+	--svw-surface-stroke-inverse: light-dark(#ffffff15, #0000000f);
+
+	/* DividerStroke */
+	--svw-divider-stroke-default: light-dark(#0000000f, #ffffff15);
+
+	/* FocusStroke */
+	--svw-focus-stroke-outer: light-dark(#000000e4, #ffffff);
+	--svw-focus-stroke-inner: light-dark(#ffffffb3, #000000b3);
+
+	/* CardBackground */
+	--svw-card-background-fill-default: light-dark(#ffffffb3, #ffffff0d);
+	--svw-card-background-fill-secondary: light-dark(#f6f6f680, #ffffff08);
+	--svw-card-background-fill-tertiary: light-dark(#ffffff, #ffffff12);
+
+	/* SmokeFill */
+	--svw-smoke-fill-default: #0000004d;
+
+	/* Layer */
+	--svw-layer-fill-default: light-dark(#ffffff80, #3a3a3a4c);
+	--svw-layer-fill-alt: light-dark(#ffffff, #ffffff0d);
+
+	/* LayerOnAcrylic */
+	--svw-layer-on-acrylic-fill-default: light-dark(#ffffff40, #ffffff09);
+
+	/* LayerOnAccentAcrylic */
+	--svw-layer-on-accent-acrylic-fill-default: light-dark(#ffffff40, #ffffff09);
+
+	/* LayerOnMica */
+	--svw-layer-on-mica-base-alt-fill-default: light-dark(#ffffffb3, #3a3a3a73);
+	--svw-layer-on-mica-base-alt-fill-secondary: light-dark(#0000000a, #ffffff0f);
+	--svw-layer-on-mica-base-alt-fill-tertiary: light-dark(#f9f9f9, #2c2c2c);
+	--svw-layer-on-mica-base-alt-fill-transparent: light-dark(#00000000, #ffffff00);
+
+	/* SolidBackground */
+	--svw-solid-background-fill-base: light-dark(#f3f3f3, #202020);
+	--svw-solid-background-fill-secondary: light-dark(#eeeeee, #1c1c1c);
+	--svw-solid-background-fill-tertiary: light-dark(#f9f9f9, #282828);
+	--svw-solid-background-fill-quarternary: light-dark(#ffffff, #2c2c2c);
+	--svw-solid-background-fill-quinary: light-dark(#fdfdfd, #333333);
+	--svw-solid-background-fill-senary: light-dark(#ffffff, #373737);
+	--svw-solid-background-fill-transparent: light-dark(#f3f3f300, #20202000);
+	--svw-solid-background-fill-base-alt: light-dark(#dadada, #0a0a0a);
+
+	/* SystemFill */
+	--svw-system-fill-success: light-dark(#0f7b0f, #6ccb5f);
+	--svw-system-fill-caution: light-dark(#9d5d00, #fce100);
+	--svw-system-fill-critical: light-dark(#c42b1c, #ff99a4);
+	--svw-system-fill-neutral: light-dark(#00000072, #ffffff8b);
+	--svw-system-fill-solid-neutral: light-dark(#8a8a8a, #9d9d9d);
+	--svw-system-fill-attention-background: light-dark(#f6f6f680, #ffffff08);
+	--svw-system-fill-success-background: light-dark(#dff6dd, #393d1b);
+	--svw-system-fill-caution-background: light-dark(#fff4ce, #433519);
+	--svw-system-fill-critical-background: light-dark(#fde7e9, #442726);
+	--svw-system-fill-neutral-background: light-dark(#00000006, #ffffff08);
+	--svw-system-fill-solid-attention-background: light-dark(#f7f7f7, #2e2e2e);
+	--svw-system-fill-solid-neutral-background: light-dark(#f3f3f3, #2e2e2e);
+	--svw-system-fill-attention: light-dark(var(--svw-accent), var(--svw-accent-light-2));
+}
+
+[data-theme='light'] {
+	color-scheme: light;
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+/* High contrast: WinUI maps these to Windows system colours; CSS system colours are the equivalent. */
+@media (forced-colors: active) {
+	:root {
+		--svw-text-fill-primary: CanvasText;
+		--svw-text-fill-secondary: CanvasText;
+		--svw-text-fill-tertiary: CanvasText;
+		--svw-text-fill-disabled: GrayText;
+		--svw-text-fill-inverse: Canvas; /* sits on the CanvasText inverse surfaces */
+		--svw-accent-text-fill-disabled: GrayText;
+		--svw-accent-text-fill-primary: CanvasText;
+		--svw-accent-text-fill-secondary: CanvasText;
+		--svw-accent-text-fill-tertiary: CanvasText;
+		--svw-text-on-accent-fill-selected-text: HighlightText;
+		--svw-text-on-accent-fill-primary: HighlightText;
+		--svw-text-on-accent-fill-secondary: HighlightText;
+		--svw-text-on-accent-fill-disabled: GrayText;
+		--svw-control-fill-default: ButtonFace;
+		--svw-control-fill-secondary: ButtonFace;
+		--svw-control-fill-tertiary: ButtonFace;
+		--svw-control-fill-quarternary: ButtonFace;
+		--svw-control-fill-disabled: ButtonFace;
+		--svw-control-fill-transparent: transparent;
+		--svw-control-fill-input-active: ButtonFace;
+		--svw-control-strong-fill-default: ButtonFace;
+		--svw-control-strong-fill-disabled: ButtonFace;
+		--svw-control-solid-fill-default: ButtonFace;
+		--svw-subtle-fill-transparent: transparent;
+		--svw-subtle-fill-secondary: ButtonFace;
+		--svw-subtle-fill-tertiary: ButtonFace;
+		--svw-subtle-fill-disabled: ButtonFace;
+		--svw-control-alt-fill-transparent: transparent;
+		--svw-control-alt-fill-secondary: ButtonFace;
+		--svw-control-alt-fill-tertiary: ButtonFace;
+		--svw-control-alt-fill-quarternary: ButtonFace;
+		--svw-control-alt-fill-disabled: ButtonFace;
+		--svw-control-on-image-fill-default: ButtonFace;
+		--svw-control-on-image-fill-secondary: ButtonFace;
+		--svw-control-on-image-fill-tertiary: ButtonFace;
+		--svw-control-on-image-fill-disabled: ButtonFace;
+		--svw-accent-fill-disabled: Canvas;
+		--svw-accent-fill-selected-text-background: Highlight;
+		--svw-accent-fill-default: Highlight;
+		--svw-accent-fill-secondary: Highlight;
+		--svw-accent-fill-tertiary: Highlight;
+		--svw-control-stroke-default: ButtonText;
+		--svw-control-stroke-secondary: ButtonText;
+		--svw-control-stroke-on-accent-default: ButtonText;
+		--svw-control-stroke-on-accent-secondary: ButtonText;
+		--svw-control-stroke-on-accent-tertiary: ButtonText;
+		--svw-control-stroke-on-accent-disabled: GrayText;
+		--svw-control-stroke-for-strong-fill-when-on-image: ButtonText;
+		--svw-control-strong-stroke-default: ButtonText;
+		--svw-control-strong-stroke-disabled: ButtonText;
+		--svw-card-stroke-default: CanvasText;
+		--svw-card-stroke-default-solid: CanvasText;
+		--svw-surface-stroke-default: CanvasText;
+		--svw-surface-stroke-flyout: CanvasText;
+		--svw-surface-stroke-inverse: CanvasText;
+		--svw-divider-stroke-default: CanvasText;
+		--svw-focus-stroke-outer: CanvasText;
+		--svw-focus-stroke-inner: Canvas;
+		--svw-card-background-fill-default: Canvas;
+		--svw-card-background-fill-secondary: Canvas;
+		--svw-card-background-fill-tertiary: Canvas;
+		--svw-smoke-fill-default: Canvas;
+		--svw-layer-fill-default: Canvas;
+		--svw-layer-fill-alt: Canvas;
+		--svw-layer-on-acrylic-fill-default: Canvas;
+		--svw-layer-on-accent-acrylic-fill-default: Canvas;
+		--svw-layer-on-mica-base-alt-fill-default: Canvas;
+		--svw-layer-on-mica-base-alt-fill-secondary: Canvas;
+		--svw-layer-on-mica-base-alt-fill-tertiary: Canvas;
+		--svw-layer-on-mica-base-alt-fill-transparent: Canvas;
+		--svw-solid-background-fill-base: Canvas;
+		--svw-solid-background-fill-secondary: Canvas;
+		--svw-solid-background-fill-tertiary: Canvas;
+		--svw-solid-background-fill-quarternary: Canvas;
+		--svw-solid-background-fill-quinary: Canvas;
+		--svw-solid-background-fill-senary: Canvas;
+		--svw-solid-background-fill-base-alt: Canvas;
+		--svw-system-fill-success: CanvasText;
+		--svw-system-fill-caution: CanvasText;
+		--svw-system-fill-critical: CanvasText;
+		--svw-system-fill-neutral: CanvasText;
+		--svw-system-fill-solid-neutral: CanvasText;
+		--svw-system-fill-attention-background: Canvas;
+		--svw-system-fill-success-background: Canvas;
+		--svw-system-fill-caution-background: Canvas;
+		--svw-system-fill-critical-background: Canvas;
+		--svw-system-fill-neutral-background: Canvas;
+		--svw-system-fill-solid-attention-background: Canvas;
+		--svw-system-fill-solid-neutral-background: Canvas;
+		--svw-system-fill-attention: CanvasText;
+	}
+}

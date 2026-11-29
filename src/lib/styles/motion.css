@@ -1,0 +1,21 @@
+/*
+ * svindows motion tokens.
+ *
+ * Source: https://learn.microsoft.com/en-us/windows/apps/design/motion/timing-and-easing
+ * Duration names match WinUI's resources (ControlFastAnimationDuration, and so on).
+ *
+ * Reduced motion: these tokens don't change under prefers-reduced-motion. Each component decides
+ * what counts as non-essential motion and turns it off with @media (prefers-reduced-motion: reduce).
+ * Zeroing durations globally would also stop `transitionend` from firing.
+ */
+
+:root {
+	/* Durations */
+	--svw-control-faster-animation-duration: 83ms; /* direct feedback: hover, press */
+	--svw-control-fast-animation-duration: 167ms;
+	--svw-control-normal-animation-duration: 250ms;
+
+	/* Easing */
+	--svw-ease-fast-out-slow-in: cubic-bezier(0, 0, 0, 1); /* UI entering: opening, navigating in, appearing */
+	--svw-ease-slow-out-fast-in: cubic-bezier(1, 0, 1, 1); /* UI exiting: closing, dismissing */
+}

@@ -1,0 +1,18 @@
+/*
+ * svindows design tokens: import this one file to get every token.
+ * Each group lives in its own file, following Microsoft's Windows design topics
+ * (color, typography, geometry, layering/elevation, materials, motion, spacing).
+ * Import order doesn't matter.
+ *
+ * How tokens resolve: light-dark() inside a token is kept as written and resolved by each element
+ * that uses it, so data-theme subtrees work. var() inside a token is filled in once, where the token
+ * is declared (:root). So override base tokens such as the accent colours and font families on
+ * :root, not further down the page.
+ */
+@import './colors.css';
+@import './type.css';
+@import './geometry.css';
+@import './elevation.css';
+@import './materials.css';
+@import './motion.css';
+@import './spacing.css';

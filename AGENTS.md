@@ -29,12 +29,29 @@ is still named `fluent-svelte`, which is only a directory name.
 | `pnpm vitest run` | Runs story-based tests in headless Chromium (Playwright) |
 | `pnpm build` | Builds the showcase app, then packages the library and runs `publint` |
 
+**Browser support:** the main targets are Chromium-based (Electron, and WebView2 for Tauri on Windows),
+plus current Storybook browsers. Baseline "newly available" features (such as `light-dark()`) are fine
+without fallbacks. Anything newer needs feature detection and graceful degradation.
+
 ## Where things live
 
 - `src/lib/`: the published library. Everything exported from `src/lib/index.ts` is public API.
 - `src/lib/components/<Name>/`: one folder per control: `<Name>.svelte`, `<Name>.stories.svelte`
   and any helper `.svelte.ts` modules.
 - `src/lib/styles/`: design tokens (colors, typography, radii, elevation, motion) as CSS custom properties.
+  - `tokens.css` is the entry point and only `@import`s the group files. These follow Microsoft's
+    design topics: `colors.css`, `type.css`, `geometry.css` (radii, strokes, focus visuals),
+    `elevation.css` (shadows, gradient elevation borders), `materials.css` (Acrylic, Mica fallbacks),
+    `motion.css`, `spacing.css`. Each file's header names its source. Add a new group as its own
+    file and import it there.
+  - Use tokens in components rather than raw values. If a value you need isn't a token, check WinUI
+    first; add a token if it's shared, or keep it local if only one control uses it.
+  - `colors.css` was generated once from WinUI's `Common_themeresources_any.xaml` (the script was
+    thrown away; edit the file by hand now). Token names are the WinUI resource name without
+    `Color`/`Brush`, in kebab-case, prefixed with `--svw-` (`TextFillColorPrimaryBrush` →
+    `--svw-text-fill-primary`), so you can look any token up in WinUI's control templates. WinUI's own
+    spelling is kept, including `quarternary`.
+  - All tokens are prefixed `--svw-` to avoid clashing with app or Tailwind variables.
 - `src/routes/`: showcase/demo app. Not published.
 - `src/stories/`: Storybook's starter examples. Delete them once real components exist.
 

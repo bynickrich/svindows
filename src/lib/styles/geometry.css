@@ -1,0 +1,26 @@
+/*
+ * svindows geometry tokens: corner radii, strokes and focus visuals.
+ *
+ * Sources:
+ * - CornerRadius_themeresources.xaml (microsoft/microsoft-ui-xaml, MIT)
+ * - https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/geometry
+ */
+
+:root {
+	/* Corner radius */
+	--svw-control-corner-radius: 4px; /* in-page controls: buttons, text boxes, list backplates, bars, tooltips */
+	--svw-overlay-corner-radius: 8px; /* top-level surfaces: windows, flyouts, dialogs, teaching tips */
+	/* Use 0 where straight edges meet other straight edges, and for windows that are maximised or snapped. */
+
+	/* Strokes */
+	--svw-stroke-width: 1px; /* every elevated surface and control border */
+
+	/*
+	 * Focus visuals (WinUI "system focus visuals"): a 2px outer ring and a 1px inner ring, drawn
+	 * 3px outside the control's border. Colours are --svw-focus-stroke-outer / -inner.
+	 * In CSS: outline (outer) + outline-offset (inner width) + box-shadow (inner).
+	 */
+	--svw-focus-stroke-outer-width: 2px;
+	--svw-focus-stroke-inner-width: 1px;
+	--svw-focus-visual-margin: 3px;
+}

@@ -32,7 +32,8 @@
 		".": {
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js"
-		}
+		},
+		"./styles/*": "./dist/styles/*"
 	},
 	"scripts": {
 		"dev": "vite dev",

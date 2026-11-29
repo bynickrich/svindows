@@ -1,0 +1,16 @@
+/*
+ * svindows spacing tokens.
+ *
+ * Source: https://learn.microsoft.com/en-us/windows/apps/design/basics/content-basics
+ * WinUI has no spacing resources, so these follow Microsoft's layout guidance. Layouts sit on
+ * a 4px grid; these are the named gaps from that page.
+ */
+
+:root {
+	--svw-spacing-button-gap: 8px; /* between buttons, and between a button and its flyout */
+	--svw-spacing-control-header: 8px; /* between a control and its header */
+	--svw-spacing-control-label: 12px; /* between a control and its label */
+	--svw-spacing-content: 12px; /* between content areas, and between title, subtitle and body text */
+	--svw-spacing-surface-edge: 16px; /* from a surface's edge to its text */
+	--svw-spacing-expander-indent: 48px; /* indent for controls nested inside an expander */
+}

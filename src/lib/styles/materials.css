@@ -1,0 +1,68 @@
+/*
+ * svindows material tokens: Acrylic and Mica.
+ *
+ * Sources (microsoft/microsoft-ui-xaml, MIT):
+ * - AcrylicBrush_themeresources.xaml (tint colours, tint/luminosity opacities, fallbacks)
+ * - AcrylicBrush.h: blur radius 30, saturation 1.25
+ *
+ * Acrylic: in-app Acrylic (blurring whatever is behind an element inside the window) can be
+ * built in CSS with backdrop-filter. The colours below are each brush's tint colour at its
+ * TintLuminosityOpacity. That approximates WinUI's luminosity and tint blend layers, and leaves
+ * out its 2% noise texture.
+ *
+ *   background-color: var(--svw-acrylic-in-app-fill-default);
+ *   backdrop-filter: var(--svw-acrylic-backdrop-filter);
+ *
+ * Background Acrylic (the desktop showing through the window) and Mica can't be drawn by a web
+ * page. The host provides them (Electron backgroundMaterial, Tauri window effects), and the page
+ * must then leave its root background transparent.
+ *
+ * Fallbacks are the opaque colours WinUI uses when the effect is off (for example, in power-saving
+ * mode or with transparency effects disabled). Use them for @supports not (backdrop-filter: blur(1px)),
+ * or for windows that don't have the effect.
+ */
+
+:root {
+	--svw-acrylic-backdrop-filter: blur(30px) saturate(125%);
+
+	/* Acrylic (flyouts, menus, tooltips, and so on) */
+	--svw-acrylic-in-app-fill-default: light-dark(#fcfcfcd9, #2c2c2cf5);
+	--svw-acrylic-in-app-fill-default-fallback: light-dark(#f9f9f9, #2c2c2c);
+	--svw-acrylic-in-app-fill-default-inverse: light-dark(#2c2c2cf5, #fcfcfcd9);
+	--svw-acrylic-in-app-fill-default-inverse-fallback: light-dark(#2c2c2c, #f9f9f9);
+	--svw-acrylic-in-app-fill-base: light-dark(#f3f3f3e6, #202020f5);
+	--svw-acrylic-in-app-fill-base-fallback: light-dark(#eeeeee, #1c1c1c);
+
+	/* Accent Acrylic */
+	--svw-accent-acrylic-in-app-fill-default: light-dark(
+		color-mix(in srgb, var(--svw-accent-light-3) 90%, transparent),
+		color-mix(in srgb, var(--svw-accent-dark-1) 80%, transparent)
+	);
+	--svw-accent-acrylic-in-app-fill-default-fallback: light-dark(var(--svw-accent-light-3), var(--svw-accent-dark-1));
+	--svw-accent-acrylic-in-app-fill-base: light-dark(
+		color-mix(in srgb, var(--svw-accent-light-3) 90%, transparent),
+		color-mix(in srgb, var(--svw-accent-dark-2) 80%, transparent)
+	);
+	--svw-accent-acrylic-in-app-fill-base-fallback: light-dark(var(--svw-accent-light-3), var(--svw-accent-dark-2));
+
+	/* Mica: what to show when the window has no Mica (WinUI's MicaBackdrop fallback colours) */
+	--svw-mica-fallback: var(--svw-solid-background-fill-base);
+	--svw-mica-alt-fallback: var(--svw-solid-background-fill-base-alt);
+}
+
+/* High contrast: WinUI swaps every material for a solid system colour. */
+@media (forced-colors: active) {
+	:root {
+		--svw-acrylic-backdrop-filter: none;
+		--svw-acrylic-in-app-fill-default: Canvas;
+		--svw-acrylic-in-app-fill-default-fallback: Canvas;
+		--svw-acrylic-in-app-fill-default-inverse: CanvasText;
+		--svw-acrylic-in-app-fill-default-inverse-fallback: CanvasText;
+		--svw-acrylic-in-app-fill-base: Canvas;
+		--svw-acrylic-in-app-fill-base-fallback: Canvas;
+		--svw-accent-acrylic-in-app-fill-default: Canvas;
+		--svw-accent-acrylic-in-app-fill-default-fallback: Canvas;
+		--svw-accent-acrylic-in-app-fill-base: Canvas;
+		--svw-accent-acrylic-in-app-fill-base-fallback: Canvas;
+	}
+}

@@ -1,0 +1,68 @@
+/*
+ * svindows elevation tokens: shadows and the gradient "elevation" borders.
+ *
+ * Sources (microsoft/microsoft-ui-xaml, MIT):
+ * - Shadows: GetDropShadowRecipe() in dxaml/xcp/components/graphics/inc/DropShadowRecipe.h.
+ *   WinUI's ThemeShadow is two drop shadows (directional + ambient) worked out from the
+ *   element's Translation.Z. The values below are that formula evaluated at the elevation
+ *   Microsoft gives each surface (learn.microsoft.com .../signature-experiences/layering).
+ * - Borders: ControlElevationBorderBrush, AccentControlElevationBorderBrush and
+ *   CircleElevationBorderBrush in Common_themeresources_any.xaml.
+ *
+ * Controls (elevation 2) and layers (elevation 1) get no shadow: the formula's output is 0.
+ * Forced-colours mode removes box-shadow and gradients, so a surface that relies on them must
+ * also have a real border.
+ */
+
+:root {
+	/* Shadows (directional only up to elevation 32; ambient + directional above that) */
+	--svw-shadow-card: 0 2px 4px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.26)); /* elevation 8 */
+	--svw-shadow-tooltip: 0 4px 8px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.26)); /* elevation 16 */
+	--svw-shadow-flyout: 0 8px 16px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.26)); /* elevation 32 */
+	--svw-shadow-dialog: /* elevation 128 */
+		0 32px 64px light-dark(rgb(0 0 0 / 0.19), rgb(0 0 0 / 0.37)),
+		0 2px 21.33px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.37));
+	--svw-shadow-window: var(--svw-shadow-dialog); /* elevation 128 */
+
+	/*
+	 * Elevation borders: a control's 1px border is slightly darker along the bottom in light theme,
+	 * and slightly lighter along the top in dark theme. These are background images, and the fills
+	 * they surround are semi-transparent, so draw the gradient on a pseudo-element masked down to
+	 * the border ring. Painting it behind the fill would tint the whole control.
+	 *
+	 *   .control {
+	 *     position: relative;
+	 *     border: var(--svw-stroke-width) solid transparent;
+	 *     background: var(--svw-control-fill-default) padding-box;
+	 *   }
+	 *   .control::before {
+	 *     content: '';
+	 *     position: absolute;
+	 *     inset: calc(-1 * var(--svw-stroke-width));
+	 *     padding: var(--svw-stroke-width);
+	 *     border-radius: inherit;
+	 *     background: var(--svw-control-elevation-border) border-box;
+	 *     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	 *     mask-composite: exclude;
+	 *     pointer-events: none;
+	 *   }
+	 */
+	--svw-control-elevation-border: linear-gradient(
+		to bottom,
+		light-dark(var(--svw-control-stroke-default), var(--svw-control-stroke-secondary)) 1px,
+		var(--svw-control-stroke-default) 3px,
+		var(--svw-control-stroke-default) calc(100% - 3px),
+		light-dark(var(--svw-control-stroke-secondary), var(--svw-control-stroke-default)) calc(100% - 1px)
+	);
+	--svw-accent-control-elevation-border: linear-gradient(
+		to top,
+		var(--svw-control-stroke-on-accent-secondary) 1px,
+		var(--svw-control-stroke-on-accent-default) 3px
+	);
+	/* For round controls such as radio buttons. */
+	--svw-circle-elevation-border: linear-gradient(
+		to bottom,
+		var(--svw-control-stroke-default) 50%,
+		var(--svw-control-stroke-secondary) 70%
+	);
+}

@@ -1,0 +1,25 @@
+/*
+ * svindows type tokens: the Windows 11 type ramp as `font` shorthand values.
+ *
+ * Source: https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography
+ * Segoe UI Variable is never bundled (see AGENTS.md); it comes from Windows itself.
+ */
+
+:root {
+  /* Font Families */
+  --svw-font-small:
+    "Segoe UI Variable Small", "Segoe UI", system-ui, sans-serif;
+  --svw-font-text: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --svw-font-display:
+    "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+
+  /* Font Tokens */
+  --svw-text-caption: 400 0.75rem/1rem var(--svw-font-small);
+  --svw-text-body: 400 0.875rem/1.25rem var(--svw-font-text);
+  --svw-text-body-strong: 600 0.875rem/1.25rem var(--svw-font-text);
+  --svw-text-body-large: 400 1.125rem/1.5rem var(--svw-font-text);
+  --svw-text-subtitle: 600 1.25rem/1.75rem var(--svw-font-display);
+  --svw-text-title: 600 1.75rem/2.25rem var(--svw-font-display);
+  --svw-text-title-large: 600 2.5rem/3.25rem var(--svw-font-display);
+  --svw-text-display: 600 4.25rem/5.75rem var(--svw-font-display);
+}
