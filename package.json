@@ -1,5 +1,5 @@
 {
-	"name": "fluent-svelte",
+	"name": "svindows",
 	"version": "0.0.1",
 	"description": "Windows 11 Fluent (WinUI 3) components for Svelte 5, for Tauri and Electron apps",
 	"license": "MIT",

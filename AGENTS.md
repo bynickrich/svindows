@@ -1,4 +1,4 @@
-# fluent-svelte
+# svindows
 
 A Svelte 5 component library that recreates the **Windows 11 Fluent (WinUI 3)** controls, so apps built
 with **Tauri** or **Electron** look and behave like native Windows 11 apps.
@@ -11,8 +11,8 @@ The project has two goals, and both shape how you work here:
 2. **A usable library.** Other developers should be able to install it and build desktop apps.
    Public APIs, accessibility and docs matter as much as looks.
 
-The package name `fluent-svelte` is a working name and is **taken on npm**. Don't publish under it; a
-new name will be chosen before release.
+The package is called **`svindows`** (Svelte + Windows). It isn't published to npm yet. The local folder
+is still named `fluent-svelte`, which is only a directory name.
 
 ## Project configuration
 

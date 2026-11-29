@@ -1,9 +1,9 @@
-# fluent-svelte (working name)
+# svindows
 
 Windows 11 Fluent (WinUI 3) controls for **Svelte 5**, for building **Tauri** and **Electron** desktop
 apps that look and feel at home on Windows 11.
 
-> Early work in progress. Not yet published to npm, and `fluent-svelte` is a placeholder name.
+> Early work in progress. Not yet published to npm.
 
 This is an independent project and isn't affiliated with or endorsed by Microsoft. Designs follow
 Microsoft's public [Windows design resources](https://learn.microsoft.com/en-us/windows/apps/design/downloads/).
