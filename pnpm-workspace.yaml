@@ -1,3 +1,9 @@
 engineStrict: true
 allowBuilds:
   esbuild: true
+permissions:
+  '@sveltejs/vite-devtools-svelte':
+    skills: [vite-devtools-svelte-perf-audit, vite-devtools-svelte-perf-fix]
+skills:
+  dirs:
+    - .claude/skills

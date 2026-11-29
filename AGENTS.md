@@ -53,7 +53,6 @@ without fallbacks. Anything newer needs feature detection and graceful degradati
     spelling is kept, including `quarternary`.
   - All tokens are prefixed `--svw-` to avoid clashing with app or Tailwind variables.
 - `src/routes/`: showcase/demo app. Not published.
-- `src/stories/`: Storybook's starter examples. Delete them once real components exist.
 
 ## Design source of truth
 
@@ -96,6 +95,12 @@ When you build a control, note in its story which reference you used for it.
   - an **accent color** set by the app (Electron's `systemPreferences.getAccentColor()`, or Tauri
     plugins, can supply the user's Windows accent)
   - `prefers-reduced-motion`, which turns off non-essential animation
+- **Cascade layer**: wrap every component's `<style>` in `@layer svindows { … }` so unlayered app
+  CSS can override anything without specificity tricks. Consumers who use an unlayered CSS reset must
+  move it into a layer declared before ours (`@layer reset, svindows;`), or it will override us.
+- **Variant hooks**: expose visual props (variant, size, layout) to CSS as `data-*` attributes, not
+  classes, so values like `"standard"` can't collide across props. Keep `class` for consumers and merge
+  it with the component's own class (`class={["btn", rest.class]}`).
 - **Materials (Mica / Acrylic)**: a browser can't produce real Mica. The host window provides it
   (Electron `backgroundMaterial`, Tauri window effects). Components that sit on the window background
   must support a transparent surface so that material shows through. In plain browsers, fall back to

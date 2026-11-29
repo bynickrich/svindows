@@ -69,6 +69,7 @@
 		"playwright": "latest",
 		"publint": "^0.3.25",
 		"storybook": "^10.6.9",
+		"storybook-addon-pseudo-states": "^10.6.9",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
@@ -77,5 +78,8 @@
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0"
+	},
+	"dependencies": {
+		"esm-env": "^1.2.2"
 	}
 }
